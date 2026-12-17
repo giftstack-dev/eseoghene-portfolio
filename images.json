@@ -47,5 +47,13 @@
     "type": "screenshot",
     "placement": "Vybe card and detail cover",
     "alt": "Vybe music player home screen showing Audius trending discovery, local audio upload, and theme switcher"
+  },
+  "careercraft-home.png": {
+    "filename": "careercraft-home.png",
+    "width": 1440,
+    "height": 820,
+    "type": "screenshot",
+    "placement": "CareerCraft AI featured card under AI Prompt Engineering & AI-Assisted Development",
+    "alt": "CareerCraft AI platform home page showing AI-powered CV tailoring, cover letter writing, and interview preparation"
   }
 }

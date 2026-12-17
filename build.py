@@ -179,10 +179,12 @@ def build_site(
     site = load_site_data(data_path)
     images_manifest = load_images_manifest(images_path)
     projects: list[dict[str, Any]] = site.get("projects", [])
+    ai_projects: list[dict[str, Any]] = site.get("ai_prompt_engineering", {}).get("projects", [])
 
     prepare_dist(dist_dir)
     copy_static_assets(static_dir, dist_dir)
     resolve_project_images(projects, images_manifest, dist_dir)
+    resolve_project_images(ai_projects, images_manifest, dist_dir)
 
     env = Environment(
         loader=FileSystemLoader(str(templates_dir)),

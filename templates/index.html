@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "macros.html" import svg_icon, project_badge, project_cover, icon_buttons_row %}
+{% from "macros.html" import svg_icon, project_badge, project_cover, icon_buttons_row, ai_prompt_engineering_section %}
 
 {% block content %}
 <section class="hero{% if profile_image_exists %} hero--photo{% endif %}" aria-label="Introduction">
@@ -189,7 +189,10 @@
   </div>
 </section>
 
-<!-- 5. Contact slanted black band -->
+<!-- 5. Separate AI Prompt Engineering & AI-Assisted Development section -->
+{{ ai_prompt_engineering_section(site.ai_prompt_engineering, root, "home-ai-prompt-heading", "reveal-section") }}
+
+<!-- 6. Contact slanted black band -->
 <section class="contact-band reveal-section" aria-labelledby="home-contact-heading">
   <div class="contact-band-bg" aria-hidden="true"></div>
   <div class="container">

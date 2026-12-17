@@ -1286,7 +1286,128 @@ p:last-child {
   gap: 10px;
 }
 
-/* 5. CONTACT BAND ON HOME */
+/* 5. AI PROMPT ENGINEERING & AI-ASSISTED DEVELOPMENT SECTION */
+.ai-section {
+  padding-block: 84px 104px;
+}
+
+.ai-project-list {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.ai-project-card {
+  background-color: var(--near-black);
+  color: var(--white);
+  border-radius: var(--radius-card);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  transition: transform 220ms var(--ease-out), border-color 220ms ease;
+}
+
+.ai-project-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--green);
+}
+
+.ai-project-media {
+  background-color: var(--black);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ai-project-media .browser-frame {
+  width: 100%;
+}
+
+.ai-project-body {
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+}
+
+.ai-project-kicker {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--grey-light);
+}
+
+.ai-project-body h3 {
+  margin: 0;
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  color: var(--white);
+}
+
+.ai-project-body > p {
+  margin: 0;
+  color: var(--grey-light);
+}
+
+.ai-skills-block {
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ai-skills-heading {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--white);
+}
+
+.ai-skills-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px 20px;
+}
+
+.ai-skills-list li {
+  position: relative;
+  padding-left: 16px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--grey-light);
+  line-height: 1.45;
+}
+
+.ai-skills-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.52em;
+  width: 6px;
+  height: 6px;
+  background-color: var(--green);
+  transform: skewX(-16deg);
+  pointer-events: none;
+}
+
+.ai-project-actions {
+  margin-top: 4px;
+}
+
+/* 6. CONTACT BAND ON HOME */
 .contact-band {
   position: relative;
   color: var(--white);
@@ -2039,7 +2160,8 @@ p:last-child {
     .reveal-section .fact-block,
     .reveal-section .skill-tile,
     .reveal-section .exp-row,
-    .reveal-section .proj-card {
+    .reveal-section .proj-card,
+    .reveal-section .ai-project-card {
       animation: sectionReveal cubic-bezier(0.22, 1, 0.36, 1) both;
       animation-timeline: view();
       animation-range: entry 0% cover 22%;
@@ -2292,6 +2414,24 @@ p:last-child {
     border-right: 1px solid rgba(255, 255, 255, 0.14);
   }
 
+  .ai-project-card--featured {
+    grid-template-columns: 1.05fr 0.95fr;
+  }
+
+  .ai-project-card--featured .ai-project-media {
+    border-bottom: 0;
+    border-right: 1px solid rgba(255, 255, 255, 0.14);
+    padding: 28px;
+  }
+
+  .ai-project-body {
+    padding: 36px 32px;
+  }
+
+  .ai-skills-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .alt-row {
     grid-template-columns: 1fr 1fr;
   }
@@ -2458,6 +2598,7 @@ p:last-child {
   .reveal-section .skill-tile,
   .reveal-section .exp-row,
   .reveal-section .proj-card,
+  .reveal-section .ai-project-card,
   .contact-band.reveal-section > .container {
     opacity: 1 !important;
     transform: none !important;

@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "macros.html" import svg_icon, project_badge, project_cover %}
+{% from "macros.html" import svg_icon, project_badge, project_cover, ai_prompt_engineering_section %}
 
 {% block content %}
 <section class="split-header" aria-label="Portfolio header">
@@ -82,4 +82,6 @@
     </div>
   </div>
 </section>
+
+{{ ai_prompt_engineering_section(site.ai_prompt_engineering, root, "portfolio-ai-prompt-heading") }}
 {% endblock %}

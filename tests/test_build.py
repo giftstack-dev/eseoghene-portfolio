@@ -369,7 +369,7 @@ def test_home_css_only_viewport_reveal_and_reduced_motion(built_site: tuple[dict
     index_html = (DIST_DIR / "index.html").read_text(encoding="utf-8")
     css = (DIST_DIR / "static" / "style.css").read_text(encoding="utf-8")
 
-    assert index_html.count("reveal-section") == 5
+    assert index_html.count("reveal-section") == 6
     assert "animation-timeline: view()" in css
     assert "@media (prefers-reduced-motion: no-preference)" in css
     assert "@media (prefers-reduced-motion: reduce)" in css
@@ -569,3 +569,51 @@ def test_no_html_suffix_in_links_or_assets_and_redirects_file(built_site: tuple[
 
     for rule in expected_redirects:
         assert rule in redirects_lines, f"Missing redirect rule in dist/_redirects: {rule}"
+
+
+def test_ai_prompt_engineering_section_and_careercraft_ai(built_site: tuple[dict, list[Path]]) -> None:
+    site, _ = built_site
+    ai_section = site.get("ai_prompt_engineering", {})
+    assert ai_section.get("title") == "AI Prompt Engineering & AI-Assisted Development"
+    ai_projects = ai_section.get("projects", [])
+    assert len(ai_projects) == 1
+
+    careercraft = ai_projects[0]
+    assert careercraft["title"] == "CareerCraft AI"
+    assert careercraft["live_url"] == "https://yourcareercraft.netlify.app/"
+    assert careercraft["live_label"] == "View Live Project"
+
+    # CareerCraft AI must NOT be mixed into conventional software development projects or filter tabs
+    assert all(p.get("slug") != "careercraft-ai" and p.get("title") != "CareerCraft AI" for p in site["projects"])
+
+    screenshot_path = DIST_DIR / "static" / "images" / "careercraft-home.png"
+    assert screenshot_path.is_file(), "Missing Careercraft AI screenshot in dist/static/images/"
+
+    expected_skills = (
+        "Advanced Prompt Engineering",
+        "AI Model Instruction and Guidance",
+        "Context Engineering",
+        "AI Output Evaluation and Refinement",
+        "AI-Assisted Problem Solving",
+        "Iterative Testing and Validation",
+    )
+
+    for page_rel in (Path("index.html"), Path("projects/index.html")):
+        page_html = (DIST_DIR / page_rel).read_text(encoding="utf-8")
+        assert "AI Prompt Engineering &amp; AI-Assisted Development" in page_html
+        assert "CareerCraft AI" in page_html
+        assert careercraft["description"] in page_html
+        assert "View Live Project" in page_html
+        assert 'src="/static/images/careercraft-home.png"' in page_html
+        for skill in expected_skills:
+            assert skill in page_html, f"Missing skill '{skill}' in {page_rel}"
+
+        inspector = PageInspector()
+        inspector.feed(page_html)
+        live_links = [link for link in inspector.links if link.get("href") == "https://yourcareercraft.netlify.app/"]
+        assert live_links, f"Missing View Live Project link in {page_rel}"
+        assert all(link.get("rel") == "noopener noreferrer" for link in live_links)
+
+    # Portfolio filter pill counts remain strictly the 5 conventional software projects
+    projects_html = (DIST_DIR / "projects" / "index.html").read_text(encoding="utf-8")
+    assert "All (5)" in projects_html

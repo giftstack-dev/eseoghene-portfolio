@@ -232,5 +232,30 @@
       "status": "Live app and repository",
       "featured": false
     }
-  ]
+  ],
+  "ai_prompt_engineering": {
+    "title": "AI Prompt Engineering & AI-Assisted Development",
+    "projects": [
+      {
+        "number": "01",
+        "slug": "careercraft-ai",
+        "title": "CareerCraft AI",
+        "featured": true,
+        "kicker": "Featured Project",
+        "description": "CareerCraft AI is a fully functional, AI-powered career development platform built entirely through strategic AI prompting, iterative instruction refinement and AI-assisted development. This project demonstrates my ability to guide AI models through complex tasks, define structured instructions, refine outputs, troubleshoot errors and transform ideas into functional digital products.",
+        "skills_demonstrated": [
+          "Advanced Prompt Engineering",
+          "AI Model Instruction and Guidance",
+          "Context Engineering",
+          "AI Output Evaluation and Refinement",
+          "AI-Assisted Problem Solving",
+          "Iterative Testing and Validation"
+        ],
+        "live_url": "https://yourcareercraft.netlify.app/",
+        "live_label": "View Live Project",
+        "screenshot": "careercraft-home.png",
+        "cover_type": "screenshot"
+      }
+    ]
+  }
 }
